@@ -1,18 +1,22 @@
-# Emmanuel Castañeda Valqui
+# Reporte automático de ventas (Python + pandas)
 
-Estudiante de Ingeniería de Sistemas (UCV) · Técnico titulado en Ingeniería de Software con IA (SENATI) · Chachapoyas, Perú
+Script que toma un CSV de ventas **con datos sucios**, lo limpia y genera un reporte en Excel con 4 hojas: datos limpios, ventas por mes, por producto y por ciudad.
 
-## Herramientas
-SQL Server · Python (pandas) · Excel avanzado · HTML/JavaScript · Redes y soporte técnico (Windows y Linux)
+## Qué limpia
+- Filas duplicadas
+- Espacios y mayúsculas/minúsculas inconsistentes
+- Fechas, cantidades y precios inválidos
+- Cantidades o precios negativos
 
-## Proyectos
-| Proyecto | Descripción |
-|---|---|
-| [01-sql-server-tienda](./01-sql-server-tienda) | Base de datos de una tienda con consultas de análisis, vista y procedimiento almacenado |
-| [02-python-reporte-ventas](./02-python-reporte-ventas) | Limpieza de datos y reporte automático en Excel con pandas |
+## Cómo usarlo
+```bash
+pip install -r requirements.txt
+python reporte_ventas.py                 # usa ventas_ejemplo.csv
+python reporte_ventas.py mis_datos.csv   # usa tu propio archivo
+```
+El CSV debe tener las columnas: `fecha, producto, cantidad, precio, ciudad`.
 
-## Certificaciones
-Ciencia de Datos 1 y SQL Server Base de Datos 1 (UNI) · Excel básico–avanzado (UNI/INFOUNI) · Cisco Networking Academy (IT Essentials, Intro a la IA)
-
-## Contacto
-LinkedIn: _(www.linkedin.com/in/emmanuel-castañeda-valqui-4b019229a)_ · Correo: _(robertvalqui@gmail.com)_
+## Ideas para mejorarlo
+- Agregar gráficos con matplotlib
+- Enviar el reporte por correo automáticamente
+- Leer los datos directo desde SQL Server con `pyodbc`
